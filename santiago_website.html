@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santiago Zapata Ramirez - Creatieve Ondernemer & Marketeer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .nav-links a.active {
+            color: #3b82f6;
+        }
+
+        .contact-btn {
+            background: #3b82f6;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #f59e0b;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a1a2e;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .subtitle {
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        /* Profile Section */
+        .profile-text {
+            font-size: 1.15rem;
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card-blue h3 { color: #3b82f6; }
+        .card-orange h3 { color: #f59e0b; }
+        .card-dark h3 { color: #1a1a2e; }
+
+        /* ENFP Section */
+        .enfp-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            border-top: 4px solid #f59e0b;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .enfp-type {
+            color: #f59e0b;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .enfp-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+
+        .enfp-text {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .enfp-traits {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trait-badge {
+            background: #eff6ff;
+            color: #3b82f6;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Core Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .value-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Skills Section */
+        .skills-list {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .skills-list h3 {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .skills-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skills-list strong {
+            color: #1a1a2e;
+        }
+
+        /* Companies Section */
+        .companies-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        .company-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .company-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a1a2e;
+        }
+
+        .company-tag {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-link {
+            color: #1a1a2e;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #3b82f6;
+        }
+
+        .ambition {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .ambition-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .ambition-text {
+            color: #4a5568;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.3rem; }
+            .nav-links { display: none; }
+            .section-header h2 { font-size: 1.8rem; }
+            .cards-grid, .values-grid { grid-template-columns: 1fr; }
+            .enfp-card { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SANTIAGO Z.R.</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#profiel">Profiel</a></li>
+                <li><a href="#enfp">ENFP-T</a></li>
+                <li><a href="#kernwaarden">Kernwaarden</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#bedrijven">Bedrijven</a></li>
+            </ul>
+            <a href="#contact" class="contact-btn">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Santiago Zapata<br>Ramirez</h1>
+            <p class="subtitle">Creatieve Ondernemer & Marketeer</p>
+            <p class="tagline">"Creating culture through music, visuals & events."</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Beschikbaar voor Stage / Afstuderen</a>
+                <a href="https://linkedin.com" target="_blank" class="btn-secondary">
+                    Bekijk LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiel & Expertise -->
+    <section id="profiel">
+        <div class="section-header">
+            <h2>Profiel & Expertise</h2>
+        </div>
+        <p class="profile-text">
+            Mijn drive ligt in de unieke combinatie van ondernemerschap, creativiteit en samenwerking. Van het opzetten van mijn eigen beveiligingsbedrijf (SZR) tot het ontwikkelen van innovatieve TikTok-campagnes en short movie concepten: ik lever altijd nieuwe ideeën en concrete resultaten. Ik gebruik mijn natuurlijke diplomatieke aanpak om teams te motiveren en projecten met culturele relevantie te creëren.
+        </p>
+        <div class="cards-grid">
+            <div class="card card-blue">
+                <h3>Ondernemerschap</h3>
+                <p>Bewezen via SZR (beveiliging) en freelance marketing (content).</p>
+            </div>
+            <div class="card card-orange">
+                <h3>Creativiteit</h3>
+                <p>Bewezen via TikTok-campagnes, eventconcepten en short movies.</p>
+            </div>
+            <div class="card card-dark">
+                <h3>Samenwerking</h3>
+                <p>Bewezen via teamwork, begeleiding van influencers en DJ-samenwerkingen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENFP-T Section -->
+    <section id="enfp" style="background: #f0f4f8;">
+        <div class="enfp-card">
+            <div class="enfp-type">ENFP-T (Campaigner)</div>
+            <h2 class="enfp-title">Diplomat & Social Engagement</h2>
+            <p class="enfp-text">
+                Als <strong>Campaigner</strong> gedreven door Intuïtie en Gevoel, ben ik van nature een bruggenbouwer en initiator. Mijn kracht ligt in het <strong>verbinden</strong> van creatieve visies met teams, het <strong>inspireren</strong> van actie, en het nastreven van culturele impact.
+            </p>
+            <div class="enfp-traits">
+                <span class="trait-badge">Extravert: 52%</span>
+                <span class="trait-badge">Intuitief: 51%</span>
+                <span class="trait-badge">Gevoel: 53%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kernwaarden Section -->
+    <section id="kernwaarden">
+        <div class="section-header">
+            <h2>Mijn 10 Kernwaarden</h2>
+            <p class="subtitle">De principes die mijn werk en ondernemerschap sturen.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>1. Creativiteit</h3>
+                <p>Breng nieuwe ideeën in: content, concepten en strategieën.</p>
+            </div>
+            <div class="value-card">
+                <h3>2. Ondernemerschap</h3>
+                <p>Ervaring opgebouwd met mijn eigen beveiligingsbedrijf.</p>
+            </div>
+            <div class="value-card">
+                <h3>3. Samenwerking</h3>
+                <p>Sterke teams en heldere communicatie leiden tot resultaat.</p>
+            </div>
+            <div class="value-card">
+                <h3>4. Authenticiteit</h3>
+                <p>Trouw blijven aan mezelf in muziek en content.</p>
+            </div>
+            <div class="value-card">
+                <h3>5. Doorzettingsvermogen</h3>
+                <p>Niet opgeven bij tegenslag—doorzetten tot resultaat.</p>
+            </div>
+            <div class="value-card">
+                <h3>6. Leiderschap</h3>
+                <p>Teams motiveren en het voortouw nemen in projecten.</p>
+            </div>
+            <div class="value-card">
+                <h3>7. Verantwoordelijkheid</h3>
+                <p>Afspraken nakomen en betrouwbaar samenwerken.</p>
+            </div>
+            <div class="value-card">
+                <h3>8. Passie</h3>
+                <p>Liefde voor muziek, events en content drijft alles wat ik doe.</p>
+            </div>
+            <div class="value-card">
+                <h3>9. Flexibiliteit</h3>
+                <p>Snel schakelen tussen diverse diensten en op locatie zijn.</p>
+            </div>
+            <div class="value-card">
+                <h3>10. Innovatie</h3>
+                <p>Continu nieuwe vormen van content en marketing onderzoeken.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background: #f0f4f8;">
+        <div class="section-header">
+            <h2>Belangrijkste Skills & Doelstellingen</h2>
+        </div>
+        <div class="skills-list">
+            <h3>Focusgebieden & Skills</h3>
+            <p style="color: #4a5568; margin-bottom: 1.5rem;">Concrete ervaring waar ik direct waarde kan toevoegen:</p>
+            <ul>
+                <li><strong>Evenementenorganisatie:</strong> Grote feesten, bootfeesten en projectmanagement.</li>
+                <li><strong>Contentcreatie:</strong> Expertise in TikTok, visuals en short movie concepten.</li>
+                <li><strong>Marketingstrategie:</strong> Ervaring met AOA-campagnes en aftersales mailings.</li>
+                <li><strong>Leiderschap:</strong> Begeleiding van influencers en aansturing van soundsystem-teams.</li>
+                <li><strong>Flexibiliteit & Creativiteit:</strong> Snel schakelen en innoveren in dynamische omgevingen.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Bedrijven Section -->
+    <section id="bedrijven">
+        <div class="section-header">
+            <h2>Bedrijven van Interesse</h2>
+            <p class="subtitle">(Stage / Afstuderen)</p>
+        </div>
+        <p class="companies-intro">Gekozen op basis van culturele fit en innovatie:</p>
+
+        <div class="company-card">
+            <div>
+                <div class="company-name">ID&T / MOJO Concerts / ADE</div>
+                <div class="company-tag">Events & Community</div>
+            </div>
+        </div>
+        <div class="company-card">
+            <div>
+                <div class="company-name">Top Notch / Noah's Ark</div>
+                <div class="company-tag">Authenticiteit & Cultuur</div>
+            </div>
+        </div>
+        <div class="company-card">
+            <div>
+                <div class="company-name">Patta / Vice Media</div>
+                <div class="company-tag">Storytelling & Cultuur</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="section-header">
+            <h2 style="color: white;">Connecties</h2>
+        </div>
+        <div class="contact-card">
+            <div class="contact-item">
+                <div class="contact-icon">@</div>
+                <a href="mailto:santiago.zapata.ramirez@gmail.com" class="contact-link">santiago.zapata.ramirez@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">in</div>
+                <a href="https://linkedin.com" target="_blank" class="contact-link">LinkedIn Profiel</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">IG</div>
+                <a href="https://instagram.com" target="_blank" class="contact-link">Instagram</a>
+            </div>
+            <div class="ambition">
+                <div class="ambition-label">
+                    <span>-></span>
+                    <span>Ambities: ID&T / KLM</span>
+                </div>
+                <p class="ambition-text">Gedreven om mijn talenten en culturen te gebruiken binnen een toonaangevend bedrijf.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Santiago Zapata Ramirez. Alle rechten voorbehouden.</p>
+    </footer>
+
+</body>
+</html>
